@@ -1,0 +1,154 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f2f4f8;
+  color: #1f2933;
+}
+
+.app {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.app__title {
+  margin: 0 0 20px;
+}
+
+.app__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.todo-form__row {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-form__input {
+  flex: 1;
+}
+
+.todo-form__input,
+.todo-form__type,
+.sorting {
+  padding: 10px 12px;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.todo-form__input:focus,
+.todo-form__type:focus,
+.sorting:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.todo-form__error {
+  margin: 8px 0 0;
+  color: #dc2626;
+}
+
+.button {
+  padding: 10px 14px;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.button:hover {
+  background: #eef2f7;
+}
+
+.button--primary {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #fff;
+}
+
+.button--primary:hover {
+  background: #2563eb;
+}
+
+.button--danger {
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+.button--danger:hover {
+  background: #fee2e2;
+}
+
+.stats {
+  margin: 16px 0;
+  color: #52606d;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+}
+
+.filters__item--active {
+  background: #1f2933;
+  border-color: #1f2933;
+  color: #fff;
+}
+
+.filters__item--active:hover {
+  background: #1f2933;
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e4e7eb;
+  border-radius: 8px;
+}
+
+.todo-item__label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  word-break: break-word;
+}
+
+.todo-item__date {
+  font-size: 12px;
+  color: #9aa5b1;
+}
+
+.todo-item--completed .todo-item__text {
+  text-decoration: line-through;
+  color: #9aa5b1;
+}
