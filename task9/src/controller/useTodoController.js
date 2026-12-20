@@ -5,7 +5,9 @@ import {
   FILTER_OPTIONS,
   SORT_OPTIONS,
   addTodo,
+  addTodos,
   computeStats,
+  createSampleTodos,
   createTodo,
   removeTodo,
   selectVisibleTodos,
@@ -25,6 +27,10 @@ export default function useTodoController() {
 
   const addTask = useCallback((text, completed) => {
     setTodos((prev) => addTodo(prev, createTodo(text, completed)));
+  }, []);
+
+  const loadSamples = useCallback(() => {
+    setTodos((prev) => addTodos(prev, createSampleTodos()));
   }, []);
 
   const toggleTask = useCallback((id) => {
@@ -50,6 +56,7 @@ export default function useTodoController() {
     sortOptions: SORT_OPTIONS,
     validate: validateText,
     addTask,
+    loadSamples,
     toggleTask,
     deleteTask,
     changeFilter,

@@ -4,6 +4,7 @@ import Filters from './view/Filters.jsx';
 import Sorting from './view/Sorting.jsx';
 import Stats from './view/Stats.jsx';
 import TodoList from './view/TodoList.jsx';
+import SampleLoader from './view/SampleLoader.jsx';
 
 export default function App() {
   const {
@@ -15,6 +16,7 @@ export default function App() {
     sortOptions,
     validate,
     addTask,
+    loadSamples,
     toggleTask,
     deleteTask,
     changeFilter,
@@ -25,6 +27,7 @@ export default function App() {
     <main className="app">
       <h1 className="app__title">Список задач</h1>
       <TodoForm onAdd={addTask} validate={validate} />
+      <SampleLoader onLoad={loadSamples} />
       <Stats total={stats.total} active={stats.active} completed={stats.completed} />
       <div className="app__controls">
         <Filters options={filterOptions} current={filter} onChange={changeFilter} />

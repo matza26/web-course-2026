@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zen-Money</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Zen-Money</h1>
+  </header>
+
+  <main>
+    <p id="message" class="message" hidden></p>
+
+    <section class="summary">
+      <div>Доходы: <span id="income-total">0</span></div>
+      <div>Расходы: <span id="expense-total">0</span></div>
+      <div>Баланс: <span id="balance-total">0</span></div>
+    </section>
+
+    <section>
+      <h2 id="form-title">Новая операция</h2>
+      <form id="transaction-form" novalidate>
+        <input type="number" name="amount" placeholder="Сумма" step="0.01" min="0">
+        <select name="type">
+          <option value="expense">Расход</option>
+          <option value="income">Доход</option>
+        </select>
+        <select name="category_id"></select>
+        <input type="date" name="date">
+        <input type="text" name="comment" placeholder="Комментарий">
+        <button type="submit" id="submit-button">Добавить</button>
+        <button type="button" id="cancel-button" hidden>Отмена</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Новая категория</h2>
+      <form id="category-form" novalidate>
+        <input type="text" name="name" placeholder="Название">
+        <select name="type">
+          <option value="expense">Расход</option>
+          <option value="income">Доход</option>
+        </select>
+        <button type="submit">Создать</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Фильтры</h2>
+      <form id="filters-form">
+        <select name="category_id"></select>
+        <select name="type">
+          <option value="">Все типы</option>
+          <option value="income">Доходы</option>
+          <option value="expense">Расходы</option>
+        </select>
+        <label>с <input type="date" name="from"></label>
+        <label>по <input type="date" name="to"></label>
+      </form>
+    </section>
+
+    <section>
+      <h2>Операции</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Категория</th>
+            <th>Сумма</th>
+            <th>Комментарий</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="transactions-list"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -40,6 +40,22 @@ export const createTodo = (text, completed) => ({
   createdAt: Date.now(),
 });
 
+export const SAMPLE_TEXTS = Object.freeze([
+  { text: 'Купить продукты', completed: false },
+  { text: 'Сдать лабораторную по React', completed: false },
+  { text: 'Позвонить маме', completed: true },
+]);
+
+export const createSampleTodos = () => {
+  const now = Date.now();
+  return SAMPLE_TEXTS.map(({ text, completed }, index) => ({
+    ...createTodo(text, completed),
+    createdAt: now + index,
+  }));
+};
+
+export const addTodos = (todos, newTodos) => [...todos, ...newTodos];
+
 export const addTodo = (todos, todo) => [...todos, todo];
 
 export const toggleTodo = (todos, id) =>

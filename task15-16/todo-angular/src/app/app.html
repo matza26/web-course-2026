@@ -1,0 +1,35 @@
+<main class="app">
+  <h1>Todo-list</h1>
+
+  <form class="row" (ngSubmit)="add()">
+    <input type="text" name="text" placeholder="Новая задача" [(ngModel)]="text" />
+    <button type="submit">Добавить</button>
+  </form>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <p>Всего: {{ stats.total }}, Осталось: {{ stats.active }}, Выполнено: {{ stats.completed }}</p>
+
+  <div class="row">
+    <button
+      *ngFor="let item of filters"
+      type="button"
+      [class.active-filter]="item.key === filter"
+      (click)="setFilter(item.key)"
+    >
+      {{ item.label }}
+    </button>
+  </div>
+
+  <ul class="list" *ngIf="todos.length; else empty">
+    <li *ngFor="let todo of todos; trackBy: trackById" class="item" [class.completed]="todo.completed">
+      <input type="checkbox" [checked]="todo.completed" (change)="toggle(todo.id)" />
+      <span>{{ todo.text }}</span>
+      <button type="button" (click)="remove(todo.id)">Удалить</button>
+    </li>
+  </ul>
+
+  <ng-template #empty>
+    <p>Список пуст</p>
+  </ng-template>
+</main>

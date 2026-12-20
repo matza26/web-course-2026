@@ -1,0 +1,45 @@
+.app {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.error {
+  color: #c92a2a;
+}
+
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.item span {
+  flex: 1;
+}
+
+.completed span {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.active-filter {
+  font-weight: bold;
+}

@@ -152,3 +152,7 @@ body {
   text-decoration: line-through;
   color: #9aa5b1;
 }
+
+.sample-loader {
+  margin-top: 12px;
+}
